@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+color:white;
+overflow:hidden;
+}
+
+h1{
+text-shadow:0 0 10px white;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+}
+
+#start,#balloonArea,#loveMsg,#cakeArea,#wishArea{
+display:none;
+}
+
+.balloon{
+font-size:55px;
+cursor:pointer;
+position:absolute;
+}
+
+#cake{
+font-size:160px;
+cursor:pointer;
+transition:0.5s;
+}
+
+#wishBox{
+background:white;
+color:black;
+width:80%;
+margin:auto;
+padding:25px;
+border-radius:15px;
+font-size:18px;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:fall 5s linear infinite;
+}
+
+.confetti{
+position:absolute;
+font-size:20px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+.glow{
+font-size:40px;
+animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 25px yellow,0 0 35px pink;}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 class="glow">🎉 Birthday Surprise 🎉</h1>
+
+<div id="start">
+<button onclick="startGame()">Start Surprise ❤️</button>
+</div>
+
+<div id="balloonArea"></div>
+
+<div id="loveMsg">
+<h2>🎉 Happy Birthday Dua Batool 🎉</h2>
+<h3>Have an amazing day! ❤️</h3>
+<br>
+<button onclick="showCake()">Next ➜</button>
+</div>
+
+<div id="cakeArea">
+<h2>Tap the Cake to Cut 🎂</h2>
+<div id="cake" onclick="cutCake()">🎂</div>
+</div>
+
+<div id="wishArea">
+
+<div id="wishBox">
+<h2>💖 Birthday Wishes 💖</h2>
+<p id="typing"></p>
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3c4d9c1c3c.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3">
+</audio>
+
+<script>
+
+document.getElementById("start").style.display="block";
+
+function startGame(){
+
+document.getElementById("start").style.display="none";
+
+let area=document.getElementById("balloonArea");
+area.style.display="block";
+
+for(let i=0;i<7;i++){
+
+let b=document.createElement("div");
+b.innerHTML="🎈";
+b.className="balloon";
+
+b.style.left=Math.random()*90+"%";
+b.style.top=Math.random()*80+"%";
+
+b.onclick=function(){
+
+this.remove();
+
+if(document.querySelectorAll(".balloon").length==0){
+
+area.style.display="none";
+document.getElementById("loveMsg").style.display="block";
+
+}
+
+};
+
+area.appendChild(b);
+
+}
+
+}
+
+function showCake(){
+
+document.getElementById("loveMsg").style.display="none";
+document.getElementById("cakeArea").style.display="block";
+
+}
+
+function cutCake(){
+
+document.getElementById("cake").innerHTML="🍰";
+
+document.getElementById("cakeArea").style.display="none";
+document.getElementById("wishArea").style.display="block";
+
+startHearts();
+startConfetti();
+typeText();
+
+}
+
+function startHearts(){
+
+for(let i=0;i<25;i++){
+
+let h=document.createElement("div");
+
+h.innerHTML="❤️";
+h.className="heart";
+
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(h);
+
+}
+
+}
+
+function startConfetti(){
+
+for(let i=0;i<30;i++){
+
+let c=document.createElement("div");
+
+c.innerHTML="🎊";
+c.className="confetti";
+
+c.style.left=Math.random()*100+"%";
+c.style.animationDuration=(2+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+let text=`Happy Birthday Dua Batool ❤️
+
+Today is a very special day because it is the day you came into this world.
+Your smile can brighten even the darkest day and your presence makes life more beautiful.
+
+May this new year of your life bring happiness, success, and wonderful memories.
+May all your dreams slowly turn into reality and may you always stay surrounded by positivity.
+
+Keep shining, keep smiling, and never stop believing in yourself.
+You deserve all the joy and beautiful moments life can offer.
+
+Once again, Happy 16th Birthday 🎂
+Wishing you a life full of happiness, adventure, and success. ❤️`;
+
+let i=0;
+
+function typeText(){
+
+let speed=40;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+
+}
+
+}
+
+typing();
+
+}
+
+</script>
+
+</body>
+</html>
